@@ -1,0 +1,1976 @@
+/* =========================================================
+   CONFIGURACIÓN GENERAL
+   ========================================================= */
+
+/*
+   El selector * selecciona TODOS los elementos de la página.
+   box-sizing: border-box hace que el padding y el borde
+   estén incluidos dentro del ancho y alto del elemento.
+*/
+* {
+    box-sizing: border-box;
+
+    /*
+       Elimina los márgenes y espacios predeterminados
+       que los navegadores agregan a los elementos.
+    */
+    margin: 0;
+    padding: 0;
+}
+
+
+/*
+   html representa toda la página.
+
+   scroll-behavior: smooth hace que al pulsar un enlace
+   como #contacto, el navegador se desplace suavemente
+   hasta esa sección.
+*/
+html {
+    scroll-behavior: smooth;
+}
+
+
+/*
+   Estilos generales del cuerpo de la página.
+
+   font-family:
+   Define la fuente principal.
+
+   color:
+   Define el color general del texto.
+
+   background:
+   Define el color de fondo.
+
+   line-height:
+   Define el espacio vertical entre las líneas de texto.
+*/
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172033;
+    background: #f7f9fc;
+    line-height: 1.6;
+}
+
+
+/*
+   Quita el subrayado de los enlaces.
+*/
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/*
+   Hace que las imágenes nunca sean más grandes
+   que el elemento que las contiene.
+*/
+img {
+    max-width: 100%;
+}
+
+
+/*
+   Hace que los botones, inputs, textarea y select
+   utilicen la misma fuente que el resto de la página.
+*/
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+
+
+/* =========================================================
+   HEADER / CABECERA
+   ========================================================= */
+
+/*
+   .header es la parte superior del sitio.
+
+   display: flex:
+   Coloca los elementos uno al lado del otro.
+
+   align-items: center:
+   Los centra verticalmente.
+
+   justify-content: space-between:
+   Distribuye los elementos dejando espacio entre ellos.
+*/
+.header {
+    min-height: 90px;
+
+    padding: 15px 7%;
+
+    background: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #e5e8ef;
+}
+
+
+/*
+   .logo contiene el logo y el nombre del colegio.
+*/
+.logo {
+    display: flex;
+
+    /*
+       Coloca el icono y el texto uno al lado del otro.
+    */
+    align-items: center;
+
+    /*
+       Espacio entre el icono y el texto.
+    */
+    gap: 14px;
+}
+
+
+/*
+   Cuadro que contiene las letras "CE".
+*/
+.logo-icon {
+    width: 55px;
+    height: 55px;
+
+    /*
+       Centra las letras dentro del cuadrado.
+    */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #1646a0;
+    color: white;
+
+    /*
+       Redondea las esquinas.
+    */
+    border-radius: 12px;
+
+    font-size: 18px;
+    font-weight: 800;
+}
+
+
+/*
+   Nombre del colegio.
+*/
+.logo h1 {
+    color: #172033;
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+
+/*
+   Texto pequeño debajo del nombre.
+*/
+.logo p {
+    color: #687386;
+    font-size: 12px;
+}
+
+
+/*
+   Botón del menú.
+
+   Este botón se mostrará principalmente
+   en dispositivos pequeños.
+*/
+.menu-btn {
+    display: none;
+
+    border: none;
+    background: none;
+
+    font-size: 27px;
+
+    cursor: pointer;
+}
+
+
+
+/* =========================================================
+   BARRA DE NAVEGACIÓN
+   ========================================================= */
+
+/*
+   .navbar es la barra azul que contiene:
+   Inicio, Colegio, Niveles, Noticias, etc.
+*/
+.navbar {
+    min-height: 54px;
+
+    /*
+       7% de espacio a izquierda y derecha.
+    */
+    padding: 0 7%;
+
+    background: #1646a0;
+    color: white;
+
+    /*
+       Flexbox coloca los enlaces horizontalmente.
+    */
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    /*
+       Espacio entre los enlaces.
+    */
+    gap: 35px;
+}
+
+
+/*
+   Cada enlace del menú.
+*/
+.navbar a {
+    padding: 17px 0;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    /*
+       Hace que los cambios de color sean suaves.
+    */
+    transition: .2s;
+}
+
+
+/*
+   Cuando pasamos el mouse sobre un enlace,
+   cambia su color.
+*/
+.navbar a:hover {
+    color: #a9d5ff;
+}
+
+
+
+/* =========================================================
+   HERO / PORTADA PRINCIPAL
+   ========================================================= */
+
+/*
+   .hero es la sección grande que aparece
+   debajo del menú.
+*/
+.hero {
+    /*
+       Altura mínima de la portada.
+    */
+    min-height: 570px;
+
+    padding: 80px 8%;
+
+    /*
+       Centra verticalmente el contenido.
+    */
+    display: flex;
+    align-items: center;
+
+    /*
+       Fondo con degradado.
+
+       El primer linear-gradient crea una capa azul
+       semitransparente.
+
+       El segundo crea el fondo azul.
+    */
+    background:
+        linear-gradient(
+            90deg,
+            rgba(175, 20, 162, 0.95),
+            rgba(131, 5, 131, 0.72),
+            rgba(109, 3, 77, 0.15)
+        ),
+        linear-gradient(
+            135deg,
+            #1646a0,
+            #72b7e8
+        );
+
+    color: white;
+}
+
+
+/*
+   Limita el ancho del texto del hero.
+*/
+.hero-content {
+    max-width: 700px;
+}
+
+
+/*
+   Pequeña etiqueta que dice "BIENVENIDOS".
+*/
+.hero-tag {
+    display: inline-block;
+
+    padding: 7px 13px;
+
+    margin-bottom: 20px;
+
+    background: #7bc7f7;
+
+    color: #0d326f;
+
+    /*
+       Hace una cápsula redondeada.
+    */
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    /*
+       Aumenta el espacio entre letras.
+    */
+    letter-spacing: 1px;
+}
+
+
+/*
+   Título principal de la portada.
+*/
+.hero h2 {
+    /*
+       clamp permite que el tamaño se adapte
+       al tamaño de la pantalla.
+
+       42px = tamaño mínimo.
+       6vw = tamaño adaptable.
+       70px = tamaño máximo.
+    */
+    font-size: clamp(42px, 6vw, 70px);
+
+    line-height: 1.05;
+
+    margin-bottom: 25px;
+}
+
+
+/*
+   Texto descriptivo del hero.
+*/
+.hero p {
+    max-width: 600px;
+
+    font-size: 18px;
+
+    color: #edf6ff;
+}
+
+
+/*
+   Contenedor de los dos botones.
+*/
+.hero-buttons {
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 30px;
+}
+
+
+
+/* =========================================================
+   BOTONES
+   ========================================================= */
+
+/*
+   Estilo general para todos los botones
+   que utilizan la clase .btn.
+*/
+.btn {
+    display: inline-block;
+
+    padding: 13px 22px;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    border: 2px solid transparent;
+
+    /*
+       Suaviza los efectos de hover.
+    */
+    transition: .2s;
+}
+
+
+/*
+   Botón azul.
+*/
+.btn-primary {
+    background: #1646a0;
+    color: white;
+}
+
+
+/*
+   Efecto cuando pasamos el mouse sobre el botón.
+*/
+.btn-primary:hover {
+    background: #0d347b;
+
+    /*
+       Mueve ligeramente el botón hacia arriba.
+    */
+    transform: translateY(-2px);
+}
+
+
+/*
+   Botón blanco.
+*/
+.btn-secondary {
+    background: white;
+    color: #1646a0;
+}
+
+
+/*
+   Efecto hover del botón blanco.
+*/
+.btn-secondary:hover {
+    background: #eaf4ff;
+}
+
+
+/*
+   Botón blanco utilizado sobre fondos azules.
+*/
+.btn-light {
+    background: white;
+    color: #1646a0;
+}
+
+
+
+/* =========================================================
+   SECCIONES GENERALES
+   ========================================================= */
+
+/*
+   Todas las secciones principales utilizan
+   esta clase.
+*/
+.section {
+    /*
+       Evita que el contenido sea demasiado ancho.
+    */
+    max-width: 1200px;
+
+    /*
+       Centra la sección horizontalmente.
+    */
+    margin: auto;
+
+    /*
+       Espacio arriba y abajo.
+    */
+    padding: 90px 30px;
+}
+
+
+/*
+   Título de cada sección.
+*/
+.section-title {
+    margin-bottom: 40px;
+}
+
+
+/*
+   Texto pequeño que aparece encima del título.
+*/
+.section-title span {
+    color: #3676c8;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+/*
+   Título principal de una sección.
+*/
+.section-title h2 {
+    margin-top: 8px;
+
+    font-size: 38px;
+
+    line-height: 1.15;
+}
+
+
+
+/* =========================================================
+   SECCIÓN "SOBRE EL COLEGIO"
+   ========================================================= */
+
+/*
+   .about divide la sección en dos columnas.
+*/
+.about {
+    display: grid;
+
+    /*
+       La primera columna es más grande
+       que la segunda.
+    */
+    grid-template-columns: 1.5fr 1fr;
+
+    gap: 60px;
+
+    align-items: center;
+}
+
+
+/*
+   Texto de presentación.
+*/
+.about-text {
+    color: #566174;
+
+    font-size: 17px;
+}
+
+
+/*
+   Separa los párrafos.
+*/
+.about-text p {
+    margin-bottom: 20px;
+}
+
+
+/*
+   Enlace "Conocé nuestra historia".
+*/
+.text-link {
+    display: inline-block;
+
+    margin-top: 10px;
+
+    color: #1646a0;
+
+    font-weight: bold;
+}
+
+
+/*
+   Tarjeta que muestra los 25 años del colegio.
+*/
+.about-card {
+    padding: 40px;
+
+    background: white;
+
+    border-radius: 14px;
+
+    /*
+       Sombra alrededor de la tarjeta.
+    */
+    box-shadow: 0 12px 40px rgba(20, 52, 100, .08);
+
+    border: 1px solid #e6eaf0;
+}
+
+
+/*
+   Emoji del 🎓.
+*/
+.about-icon {
+    font-size: 50px;
+
+    margin-bottom: 15px;
+}
+
+
+/*
+   Título de la tarjeta.
+*/
+.about-card h3 {
+    font-size: 24px;
+
+    margin-bottom: 10px;
+}
+
+
+/*
+   Descripción de la tarjeta.
+*/
+.about-card p {
+    color: #667085;
+}
+
+
+
+/* =========================================================
+   ESTADÍSTICAS
+   ========================================================= */
+
+/*
+   Barra azul con los números:
+
+   850+ estudiantes
+   65 docentes
+   etc.
+*/
+.stats {
+    background: #1646a0;
+    color: white;
+
+    /*
+       Crea 4 columnas del mismo tamaño.
+    */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    padding: 45px 8%;
+}
+
+
+/*
+   Cada estadística.
+*/
+.stat {
+    text-align: center;
+
+    /*
+       Línea vertical que separa las estadísticas.
+    */
+    border-right: 1px solid rgba(255,255,255,.2);
+}
+
+
+/*
+   Quita la línea vertical del último elemento.
+*/
+.stat:last-child {
+    border: none;
+}
+
+
+/*
+   Número grande.
+*/
+.stat strong {
+    display: block;
+
+    font-size: 38px;
+}
+
+
+/*
+   Texto debajo del número.
+*/
+.stat span {
+    color: #cce4ff;
+
+    font-size: 14px;
+}
+
+
+
+/* =========================================================
+   TARJETAS DE NIVELES
+   ========================================================= */
+
+/*
+   Contenedor de las tres tarjetas:
+   Inicial, Primario y Secundario.
+*/
+.levels {
+    display: grid;
+
+    /*
+       Tres columnas iguales.
+    */
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+
+/*
+   Cada tarjeta de nivel.
+*/
+.level-card {
+    padding: 35px;
+
+    background: white;
+
+    border-radius: 12px;
+
+    /*
+       Línea azul en la parte superior.
+    */
+    border-top: 5px solid #1646a0;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,.06);
+}
+
+
+/*
+   Color diferente para Primaria.
+*/
+.level-card.secondary {
+    border-color: #49a6d9;
+}
+
+
+/*
+   Color diferente para Secundaria.
+*/
+.level-card.high {
+    border-color: #6d5bc9;
+}
+
+
+/*
+   Icono de cada nivel.
+*/
+.level-icon {
+    font-size: 45px;
+
+    margin-bottom: 20px;
+}
+
+
+/*
+   Título de la tarjeta.
+*/
+.level-card h3 {
+    font-size: 24px;
+
+    margin-bottom: 12px;
+}
+
+
+/*
+   Descripción de cada nivel.
+*/
+.level-card p {
+    color: #657083;
+
+    margin-bottom: 20px;
+}
+
+
+/*
+   Enlace dentro de cada tarjeta.
+*/
+.level-card a {
+    color: #1646a0;
+
+    font-weight: bold;
+}
+
+/* =========================================================
+   RECURSOS EDUCATIVOS DE HISTORIA
+   ========================================================= */
+
+/*
+   Contenedor general de los recursos de Historia.
+*/
+.history-resources {
+    background: #f7f9fc;
+}
+
+
+/*
+   El texto introductorio de la sección.
+*/
+.history-resources .section-title p {
+    max-width: 700px;
+
+    margin-top: 15px;
+
+    color: #667085;
+
+    font-size: 16px;
+}
+
+
+/*
+   Contenedor de las tarjetas.
+
+   repeat(2, 1fr) crea dos columnas
+   del mismo tamaño.
+*/
+.history-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+
+/*
+   Tarjeta individual de recurso.
+*/
+.history-card {
+    display: flex;
+
+    gap: 25px;
+
+    padding: 30px;
+
+    background: white;
+
+    border: 1px solid #e1e6ee;
+
+    border-radius: 14px;
+
+    /*
+       Sombra suave alrededor de la tarjeta.
+    */
+    box-shadow: 0 8px 25px rgba(20, 50, 90, .06);
+
+    /*
+       Hace que las animaciones sean suaves.
+    */
+    transition: .25s;
+}
+
+
+/*
+   Cuando pasamos el mouse por encima
+   de una tarjeta.
+*/
+.history-card:hover {
+
+    /*
+       La tarjeta sube ligeramente.
+    */
+    transform: translateY(-5px);
+
+    /*
+       La sombra se hace más visible.
+    */
+    box-shadow: 0 14px 35px rgba(20, 50, 90, .12);
+
+    /*
+       Cambia ligeramente el borde.
+    */
+    border-color: #8dbce5;
+}
+
+
+/*
+   Cuadro que contiene el emoji.
+*/
+.history-icon {
+
+    /*
+       Evita que el icono se reduzca
+       cuando cambia el tamaño de pantalla.
+    */
+    flex-shrink: 0;
+
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #eaf4ff;
+
+    border-radius: 12px;
+
+    font-size: 35px;
+}
+
+
+/*
+   Contenido de la tarjeta.
+*/
+.history-content {
+    flex: 1;
+}
+
+
+/*
+   Texto pequeño que indica el tipo de fuente.
+*/
+.source-type {
+
+    color: #3676c8;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+}
+
+
+/*
+   Nombre de la fuente.
+*/
+.history-content h3 {
+
+    margin-top: 5px;
+
+    margin-bottom: 10px;
+
+    font-size: 23px;
+
+    color: #172033;
+}
+
+
+/*
+   Descripción del recurso.
+*/
+.history-content p {
+
+    color: #667085;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin-bottom: 18px;
+}
+
+
+/*
+   Botón para visitar la página educativa.
+*/
+.history-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 15px;
+
+    background: #1646a0;
+
+    color: white;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    /*
+       Hace que el cambio de color
+       sea progresivo.
+    */
+    transition: .2s;
+}
+
+
+/*
+   Efecto cuando pasamos el mouse
+   sobre el botón.
+*/
+.history-button:hover {
+
+    background: #0d347b;
+
+    /*
+       El botón se mueve ligeramente.
+    */
+    transform: translateY(-2px);
+}
+
+
+/*
+   Flecha que aparece al final del botón.
+*/
+.history-button span {
+
+    font-size: 16px;
+
+    /*
+       La flecha se mueve un poco
+       hacia la derecha.
+    */
+    transition: .2s;
+}
+
+
+/*
+   Cuando pasamos el mouse por el botón,
+   movemos la flecha.
+*/
+.history-button:hover span {
+
+    transform: translateX(3px);
+}
+
+
+/*
+   Aviso que aparece debajo de las tarjetas.
+*/
+.history-note {
+
+    margin-top: 30px;
+
+    padding: 20px 25px;
+
+    background: #eef7ff;
+
+    border-left: 5px solid #3676c8;
+
+    border-radius: 6px;
+}
+
+
+/*
+   Título del consejo.
+*/
+.history-note strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #1646a0;
+}
+
+
+/*
+   Texto del consejo.
+*/
+.history-note p {
+
+    color: #566174;
+
+    font-size: 14px;
+}
+
+
+
+/* =========================================================
+   RESPONSIVE — HISTORIA
+   ========================================================= */
+
+/*
+   En tablets las tarjetas siguen siendo
+   dos columnas, pero reducimos el espacio.
+*/
+@media (max-width: 900px) {
+
+    .history-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/*
+   En celulares cada tarjeta pasa
+   a una disposición vertical.
+*/
+@media (max-width: 600px) {
+
+    .history-card {
+
+        flex-direction: column;
+
+        padding: 25px;
+
+    }
+
+
+    /*
+       Centramos el icono.
+    */
+    .history-icon {
+
+        margin: auto;
+
+    }
+
+
+    /*
+       Centramos el contenido.
+    */
+    .history-content {
+
+        text-align: center;
+
+    }
+
+
+    /*
+       El botón queda centrado.
+    */
+    .history-button {
+
+        justify-content: center;
+
+    }
+
+}
+
+/* =========================================================
+   SECCIÓN DE NOTICIAS
+   ========================================================= */
+
+/*
+   Esta sección ocupa todo el ancho disponible.
+*/
+.news-section {
+    max-width: none;
+
+    background: #eef4fa;
+
+    padding-left: 8%;
+    padding-right: 8%;
+}
+
+
+/*
+   Contenedor de las noticias.
+
+   Se crean 3 columnas.
+*/
+.news-grid {
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+/*
+   Tarjeta individual de noticia.
+*/
+.news-card {
+    overflow: hidden;
+
+    background: white;
+
+    border-radius: 12px;
+
+    box-shadow: 0 7px 25px rgba(0,0,0,.05);
+}
+
+
+/*
+   Imagen / área superior de cada noticia.
+*/
+.news-image {
+    height: 180px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    /*
+       Degradado azul.
+    */
+    background: linear-gradient(
+        135deg,
+        #1646a0,
+        #64b7e5
+    );
+
+    font-size: 70px;
+}
+
+
+/*
+   Contenido escrito de la noticia.
+*/
+.news-content {
+    padding: 25px;
+}
+
+
+/*
+   Categoría de la noticia.
+*/
+.news-content > span {
+    color: #3676c8;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+
+/*
+   Título de la noticia.
+*/
+.news-content h3 {
+    font-size: 21px;
+
+    line-height: 1.3;
+
+    margin: 8px 0 12px;
+}
+
+
+/*
+   Descripción de la noticia.
+*/
+.news-content p {
+    color: #667085;
+
+    margin-bottom: 18px;
+}
+
+
+/*
+   Enlace "Leer más".
+*/
+.news-content a {
+    color: #1646a0;
+
+    font-weight: bold;
+}
+
+
+
+/* =========================================================
+   SECCIÓN DE ACTIVIDADES
+   ========================================================= */
+
+/*
+   Contenedor principal de actividades.
+*/
+.activities {
+    max-width: 1200px;
+
+    margin: 90px auto;
+
+    padding: 60px;
+
+    border-radius: 18px;
+
+    background: #172033;
+
+    color: white;
+
+    /*
+       Divide la sección en dos columnas.
+    */
+    display: grid;
+
+    grid-template-columns: 1.2fr 1fr;
+
+    gap: 60px;
+}
+
+
+/*
+   Pequeño texto "VIDA ESCOLAR".
+*/
+.activities-content > span {
+    color: #83caff;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+
+/*
+   Título de actividades.
+*/
+.activities h2 {
+    margin: 12px 0 20px;
+
+    font-size: 40px;
+
+    line-height: 1.1;
+}
+
+
+/*
+   Descripción.
+*/
+.activities p {
+    color: #c7cfdb;
+
+    margin-bottom: 25px;
+}
+
+
+/*
+   Lista de actividades.
+
+   Se crean dos columnas.
+*/
+.activity-list {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+}
+
+
+/*
+   Cada actividad individual.
+*/
+.activity-list div {
+    padding: 22px;
+
+    background: rgba(255,255,255,.07);
+
+    border-radius: 10px;
+}
+
+
+/*
+   Nombre de la actividad.
+*/
+.activity-list strong {
+    display: block;
+
+    margin-bottom: 5px;
+}
+
+
+/*
+   Descripción de la actividad.
+*/
+.activity-list span {
+    color: #aeb8c6;
+
+    font-size: 13px;
+}
+
+
+
+/* =========================================================
+   SECCIÓN DE INSCRIPCIONES
+   ========================================================= */
+
+/*
+   Franja azul que invita a inscribirse.
+*/
+.admission {
+    padding: 60px 8%;
+
+    background: #4a91cc;
+
+    color: white;
+
+    /*
+       Coloca texto y botón uno al lado del otro.
+    */
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+
+/*
+   Limita el ancho del texto.
+*/
+.admission > div {
+    max-width: 700px;
+}
+
+
+/*
+   Texto pequeño de "Ciclo lectivo 2027".
+*/
+.admission span {
+    color: #dff2ff;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+
+/*
+   Título de inscripción.
+*/
+.admission h2 {
+    margin: 10px 0;
+
+    font-size: 38px;
+
+    line-height: 1.15;
+}
+
+
+/*
+   Descripción.
+*/
+.admission p {
+    color: #e8f5ff;
+}
+
+
+
+/* =========================================================
+   CONTACTO
+   ========================================================= */
+
+/*
+   Divide el contacto en dos columnas:
+
+   izquierda = información
+   derecha = formulario
+*/
+.contact-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1.2fr;
+
+    gap: 60px;
+}
+
+
+/*
+   Lista de información de contacto.
+*/
+.contact-info {
+    display: grid;
+
+    gap: 20px;
+}
+
+
+/*
+   Cada dato de contacto.
+*/
+.contact-item {
+    padding: 20px;
+
+    background: white;
+
+    border-radius: 10px;
+
+    border: 1px solid #e5e8ef;
+}
+
+
+/*
+   Nombre del dato:
+   Dirección
+   Teléfono
+   Email
+   etc.
+*/
+.contact-item strong {
+    display: block;
+
+    color: #1646a0;
+
+    margin-bottom: 5px;
+}
+
+
+/*
+   Valor del dato.
+*/
+.contact-item p {
+    color: #657083;
+}
+
+
+/*
+   Formulario.
+*/
+.contact-form {
+    display: grid;
+
+    gap: 15px;
+}
+
+
+/*
+   Estilos de los campos del formulario.
+*/
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border: 1px solid #d5dbe5;
+
+    border-radius: 7px;
+
+    outline: none;
+
+    background: white;
+
+    font-size: 15px;
+}
+
+
+/*
+   Cuando el usuario hace clic dentro de un campo,
+   el borde cambia de color.
+*/
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: #3676c8;
+
+    /*
+       Crea un pequeño resplandor alrededor del campo.
+    */
+    box-shadow: 0 0 0 3px rgba(54,118,200,.1);
+}
+
+
+/*
+   Permite cambiar verticalmente el tamaño
+   del textarea.
+*/
+.contact-form textarea {
+    resize: vertical;
+}
+
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+/*
+   Pie de página.
+*/
+.footer {
+    padding: 60px 8% 25px;
+
+    background: #10151f;
+
+    color: white;
+}
+
+
+/*
+   Divide el footer en cuatro columnas.
+*/
+.footer-grid {
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+
+    gap: 50px;
+}
+
+
+/*
+   Título del bloque de redes,
+   colegio, comunidad, etc.
+*/
+.footer h4 {
+    margin-bottom: 15px;
+
+    color: #9fcfff;
+}
+
+
+/*
+   Enlaces del footer.
+*/
+.footer-grid > div:not(.footer-brand) a {
+    display: block;
+
+    color: #929baa;
+
+    margin-bottom: 9px;
+}
+
+
+/*
+   Cambia el color del enlace al pasar el mouse.
+*/
+.footer-grid > div:not(.footer-brand) a:hover {
+    color: white;
+}
+
+
+/*
+   Texto debajo del logo.
+*/
+.footer-brand p {
+    color: #929baa;
+}
+
+
+/*
+   Parte inferior del footer.
+*/
+.footer-bottom {
+    max-width: 1200px;
+
+    margin: 50px auto 0;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #2b3340;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    color: #717b8b;
+
+    font-size: 12px;
+}
+
+
+
+/* =========================================================
+   RESPONSIVE — TABLETS
+   ========================================================= */
+
+/*
+   Estos estilos se aplican cuando la pantalla
+   tiene como máximo 900px de ancho.
+*/
+@media (max-width: 900px) {
+
+    /*
+       Ocultamos el menú normal.
+       Mostramos el botón ☰.
+    */
+    .menu-btn {
+        display: block;
+    }
+
+
+    /*
+       La navegación comienza oculta
+       en pantallas pequeñas.
+    */
+    .navbar {
+        display: none;
+
+        flex-direction: column;
+
+        gap: 0;
+
+        padding: 10px 7%;
+    }
+
+
+    /*
+       JavaScript agrega la clase "active"
+       cuando se pulsa el botón del menú.
+
+       Entonces el menú vuelve a aparecer.
+    */
+    .navbar.active {
+        display: flex;
+    }
+
+
+    /*
+       Los enlaces ocupan todo el ancho.
+    */
+    .navbar a {
+        width: 100%;
+
+        padding: 12px 0;
+
+        border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+
+
+    /*
+       En tablets, las secciones de dos columnas
+       pasan a una sola columna.
+    */
+    .about,
+    .activities,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /*
+       Las tarjetas pasan de 3 columnas
+       a 2 columnas.
+    */
+    .levels,
+    .news-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+
+    /*
+       Las estadísticas pasan de 4 columnas
+       a 2.
+    */
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 25px;
+    }
+
+
+    /*
+       Quitamos el borde de la segunda estadística.
+    */
+    .stat:nth-child(2) {
+        border: none;
+    }
+
+
+    /*
+       La sección de inscripción pasa
+       a estar una cosa debajo de la otra.
+    */
+    .admission {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+
+    /*
+       El footer pasa a 2 columnas.
+    */
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+
+/* =========================================================
+   RESPONSIVE — CELULARES
+   ========================================================= */
+
+/*
+   Estos estilos se aplican cuando la pantalla
+   tiene como máximo 600px.
+*/
+@media (max-width: 600px) {
+
+    /*
+       Reducimos el espacio del header.
+    */
+    .header {
+        padding: 12px 20px;
+    }
+
+
+    /*
+       Reducimos el tamaño del nombre.
+    */
+    .logo h1 {
+        font-size: 16px;
+    }
+
+
+    /*
+       Ocultamos el subtítulo en celulares
+       para ahorrar espacio.
+    */
+    .logo p {
+        display: none;
+    }
+
+
+    /*
+       Reducimos el tamaño de la portada.
+    */
+    .hero {
+        min-height: 500px;
+
+        padding: 50px 25px;
+    }
+
+
+    /*
+       Reducimos el tamaño del título principal.
+    */
+    .hero h2 {
+        font-size: 42px;
+    }
+
+
+    /*
+       Los botones pasan a estar uno
+       debajo del otro.
+    */
+    .hero-buttons {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+
+    /*
+       Los botones ocupan todo el ancho.
+    */
+    .hero-buttons .btn {
+        text-align: center;
+    }
+
+
+    /*
+       Reducimos el espacio de las secciones.
+    */
+    .section {
+        padding: 60px 20px;
+    }
+
+
+    /*
+       Reducimos los títulos.
+    */
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+
+    /*
+       Las tarjetas pasan a una sola columna.
+    */
+    .levels,
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /*
+       Las estadísticas mantienen dos columnas
+       en celulares.
+    */
+    .stats {
+        grid-template-columns: 1fr 1fr;
+
+        padding: 35px 15px;
+    }
+
+
+    /*
+       Reducimos el tamaño de los números.
+    */
+    .stat strong {
+        font-size: 30px;
+    }
+
+
+    /*
+       Reducimos el margen y padding
+       de la sección de actividades.
+    */
+    .activities {
+        margin: 50px 15px;
+
+        padding: 35px 25px;
+    }
+
+
+    /*
+       Reducimos el título de actividades.
+    */
+    .activities h2 {
+        font-size: 32px;
+    }
+
+
+    /*
+       Las actividades pasan a una columna.
+    */
+    .activity-list {
+        grid-template-columns: 1fr;
+    }
+
+
+    /*
+       Reducimos el espacio de la sección
+       de inscripciones.
+    */
+    .admission {
+        padding: 50px 25px;
+    }
+
+
+    /*
+       Reducimos el título de inscripción.
+    */
+    .admission h2 {
+        font-size: 30px;
+    }
+
+
+    /*
+       Reducimos el espacio lateral del footer.
+    */
+    .footer {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+
+    /*
+       El footer pasa a una sola columna.
+    */
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /*
+       Los elementos inferiores del footer
+       pasan de estar en una línea a estar
+       uno debajo del otro.
+    */
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
